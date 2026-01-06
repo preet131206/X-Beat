@@ -1,0 +1,20 @@
+/* Change all dots to red */
+.swiper-pagination-bullet {
+  background: rgb(207, 201, 201) !important;
+  opacity: 0.5;
+}
+
+/* Change active dot to brighter red */
+.swiper-pagination-bullet-active {
+  background: red !important;
+  opacity: 1;
+}
+
+.product-image {
+  transition: transform 0.1s ease, filter 0.3s ease;
+}
+
+.product-image:hover {
+  transform: scale(1.1) translateY(-15px);
+  filter: brightness(1.0);
+}
