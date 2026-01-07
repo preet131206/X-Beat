@@ -14,6 +14,23 @@ const getProducts = async (filters = {}) => {
     return [];
   }
 };
+
+
+const getProductbyId = async (id) => {
+  try {
+    if (!id) return null;
+    const response = await axios.get(
+      `${API_URL}/xbeat/product/${id}`
+    );
+    return response.data.data;
+  } catch (error) {
+    console.warn("error in get product by id:", error);
+    return null;
+  }
+};
+
+
 export default {
   getProducts,
+  getProductbyId,
 };

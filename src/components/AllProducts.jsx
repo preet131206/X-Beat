@@ -8,7 +8,7 @@ const AllProducts = () => {
   const [sortBy, setSortBy] = useState('Latest');
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [selectedCategories, setSelectedCategories] = useState([]);
-  const [priceRange, setPriceRange] = useState(20000);
+  const [priceRange, setPriceRange] = useState(19990);
     const [products, setProducts] = useState([]);
 
   const [filteredProducts, setFilteredProducts] = useState(products);

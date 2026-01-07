@@ -19,7 +19,7 @@ function HeroSlider() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
-    }, 4000);
+    }, 3000);
 
     return () => clearInterval(timer);
   }, []);
@@ -65,7 +65,7 @@ function HeroSlider() {
 
               <Link
                 to={`/product-details/${
-                  (slides.find((p) => p.title === item.title) || { id: index + 1 }).id
+                  (slides.find((p) => p.title === item.title) || { id: index + 1 })._id
                 }`}
                 className="mt-8 inline-block bg-red-700 hover:bg-red-600 text-white px-8 sm:px-6 py-5 sm:py-3 rounded-md text-5xl sm:text-lg font-semibold duration-200"
               >

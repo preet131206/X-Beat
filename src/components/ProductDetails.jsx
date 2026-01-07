@@ -8,56 +8,60 @@ import productapi from "../productapi.js";
 
 function ProductDetails() {
 
-
   const [products, setProducts] = useState([]);
+
   const { id } = useParams();
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const productload = async () => {
+      const data = await productapi.getProductbyId(id);
+      setProduct(data);
+      setLoading(false);
+    };
+
+    productload();
+  }, [id]);
+
+  useEffect(() => {
+    const loadProducts = async () => {
       const data = await productapi.getProducts();
       setProducts(data);
     };
-    productload();
+    loadProducts();
   }, []);
+
+
   useEffect(() => {
     if (product?.images?.length) {
       setMainImage(product.images[0]);
     }
-  }, [products]);
+  }, [product]);
 
   const [activeTab, setActiveTab] = useState("specification");
 
-  const re = reviewsData;
-  console.log("re:", reviewsData);
 
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const product = products.find((p) => String(p._id) === String(id));
+  // const product = products.find((p) => String(p._id) === String(id));
 
   const { addToCart } = useCart();
   const [mainImage, setMainImage] = useState("");
 
 
-  if (products.length === 0) return <div>Loading...</div>;
+  if (loading) return <div>Loading...</div>;
 
 
   if (!product) {
     return <div className="text-center text-gray-400 mt-20">Product not found.</div>;
   }
 
-
-
-
-
   const discount = product.originalPrice - product.finalPrice;
   const discountPercent = Math.round((discount / product.originalPrice) * 100);
-
-
-
-
   return (
     <>
       <div className="bg-[#121212] text-gray-300 px-45 sm:px-55 py-60 sm:py-25 pb-50 w-320 sm:w-full">
@@ -147,7 +151,7 @@ function ProductDetails() {
               <li>{product.category}</li>
               <li>{product.type}</li>
               <li>{product.connectivity}</li>
-              <li>{product.f}</li>
+              <li>Yes</li>
             </ul>
           </div>
         </div>

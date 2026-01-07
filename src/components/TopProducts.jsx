@@ -4,7 +4,7 @@ import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 import productapi from "../productapi.js";
 
-function TopProduct() {
+function TopProduct({data}) {
 
 
   const [filteredProducts,setfilteredProducts] = useState([]);
